@@ -15,6 +15,7 @@ import RequestCancellation from "../features/lab/experiments/RequestCancellation
 import InfiniteScroll from "../features/lab/experiments/InfiniteScroll";
 import PortfolioCaseStudy from "../pages/projects/PortfolioCaseStudy";
 import DecisionWheel from "../features/lab/experiments/decision-wheel/DecisionWheel";
+import MemoryMatch from "../features/lab/experiments/memory-match/MemoryMatch";
 
 export const router = createBrowserRouter([
   {
@@ -75,6 +76,10 @@ export const router = createBrowserRouter([
       {
         path: "/lab/decision-wheel",
         element: <DecisionWheel />
+      },
+      {
+        path: "/lab/memory-match",
+        element: <MemoryMatch />
       }
     ],
   },

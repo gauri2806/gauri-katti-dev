@@ -15,7 +15,7 @@ import {
     Type,
     // Orbit,
     // Zap,
-    // Brain,
+    Brain,
     Paintbrush,
     // FileImage,
     // Shapes,
@@ -151,14 +151,15 @@ export const labItems: LabItem[] = [
     //     icon: Zap,
     //     status: "Coming soon",
     // },
-    // {
-    //     title: "Memory Match",
-    //     description:
-    //         "Flip the cards, find matching pairs and challenge yourself to complete the board in as few moves as possible.",
-    //     category: "Play",
-    //     icon: Brain,
-    //     status: "Coming soon",
-    // },
+    {
+        title: "Memory Match",
+        description:
+            "Flip the cards, find matching pairs and challenge yourself to complete the board in as few moves as possible.",
+        category: "Play",
+        icon: Brain,
+        status: "Live",
+        path: "/lab/memory-match"
+    },
     {
         title: "Canvas Board",
         description:
