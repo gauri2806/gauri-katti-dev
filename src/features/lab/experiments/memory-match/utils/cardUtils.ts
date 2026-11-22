@@ -1,7 +1,5 @@
 import type { MemoryCard } from "../types";
 
-const symbols = ["🚀", "🌙", "🎯", "🎨", "⚡", "🌈"];
-
 export const generateCards = (symbols: string[]): MemoryCard[] => {
     const cards = [...symbols, ...symbols];
 
