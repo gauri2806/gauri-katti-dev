@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Check, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
 
 interface DocumentTitleProps {
     title: string;
