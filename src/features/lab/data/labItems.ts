@@ -242,12 +242,13 @@ export const labItems: LabItem[] = [
         path: "/lab/decision-wheel"
     },
     {
-        title: "Text Toolkit",
+        title: "Text Studio",
         description:
-            "Count words, transform text cases, remove extra spaces and use handy formatting utilities in one place.",
+            "A distraction-free rich text editor. Write, format and organize your thoughts with intuitive editing tools.",
         category: "Everyday",
         icon: Type,
-        status: "Coming soon",
+        status: "Live",
+        path: "/lab/text-studio"
     },
     {
         title: "Random Generator",
