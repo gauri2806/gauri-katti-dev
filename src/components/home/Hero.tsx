@@ -1,3 +1,4 @@
+
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -14,7 +15,7 @@ function Hero() {
       />
 
       <Container className="relative">
-        <div className="lg:grid-cols-[1.15fr_0.85fr] grid min-h-[calc(100vh-120px)] items-center gap-16 py-16 lg:py-20">
+        <div className="grid min-h-[calc(100vh-120px)] items-center gap-16 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
           {/* Content */}
           <div>
             <div className="mb-6 flex items-center gap-3">
@@ -34,8 +35,9 @@ function Hero() {
             </h1>
 
             <p className="mt-7 max-w-xl text-base leading-7 text-[var(--color-text-secondary)] sm:text-lg">
-              React-focused frontend engineer who enjoys turning complex ideas
-              into simple, usable, and polished experiences.
+              Frontend engineer focused on building intuitive, responsive
+              experiences and turning complex ideas into simple, usable
+              interfaces.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -63,7 +65,6 @@ function Hero() {
           {/* Portrait */}
           <div className="flex justify-center lg:justify-end">
             <div className="relative">
-              {/* Decorative border */}
               <div className="absolute -inset-3 rounded-3xl border border-[var(--color-border)]" />
 
               <div className="relative h-[360px] w-[290px] overflow-hidden rounded-2xl border border-[var(--color-border-hover)] bg-[var(--color-surface)] sm:h-[430px] sm:w-[350px]">
@@ -74,14 +75,14 @@ function Hero() {
                 />
               </div>
 
-              {/* Small floating label */}
+              {/* Location label */}
               <div className="absolute -bottom-5 -left-5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 shadow-2xl">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
                   Based in
                 </p>
 
                 <p className="mt-1 text-sm font-medium text-[var(--color-text-primary)]">
-                  Pune, India
+                  India
                 </p>
               </div>
             </div>
@@ -89,14 +90,15 @@ function Hero() {
         </div>
 
         {/* Scroll indicator */}
-        <a href="#currently" className="group hidden items-center gap-3 pb-8 text-[var(--color-text-muted)] md:flex">
-            <div className="hidden items-center gap-3 pb-8 text-[var(--color-text-muted)] md:flex">
+        <a
+          href="#currently"
+          className="group hidden items-center gap-3 pb-8 text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-accent)] md:flex"
+        >
           <ArrowDown size={15} />
 
           <span className="font-mono text-[10px] uppercase tracking-[0.2em]">
             Scroll to explore
           </span>
-        </div>
         </a>
       </Container>
     </section>

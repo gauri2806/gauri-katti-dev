@@ -6,6 +6,10 @@ import {
     GraduationCap,
     Trophy,
 } from "lucide-react";
+import { experiences } from "./data/experience";
+import { skillGroups } from "./data/skills";
+import { education } from "./data/education";
+import { achievements } from "./data/achievements";
 
 function Resume() {
     return (
@@ -30,17 +34,19 @@ function Resume() {
                             </span>
                         </h1>
 
+
                         <p className="mt-6 max-w-2xl text-base leading-8 text-[var(--color-text-secondary)]">
-                            Frontend Engineer with 3 years of experience building
-                            responsive, scalable, and production-ready web applications
-                            using React, JavaScript, and TypeScript. Interested in
-                            frontend architecture, performance optimization, and
-                            building intuitive user experiences.
+                            Frontend Engineer with 3 years of combined experience,
+                            including internship experience, building enterprise web
+                            applications using React.js and JavaScript. Experienced in
+                            end-to-end frontend feature development, REST API integration,
+                            performance optimization, debugging, and automated testing.
                         </p>
+
 
                         <div className="mt-8 flex flex-wrap gap-3">
                             <a
-                                href="/resume/GauriResume.pdf"
+                                href="/resume/GauriKResume.pdf"
                                 target="_blank"
                                 rel="noreferrer"
                                 className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-accent)] px-5 py-3 text-sm font-medium text-[var(--color-background)] transition-transform duration-200 hover:-translate-y-0.5"
@@ -50,7 +56,7 @@ function Resume() {
                             </a>
 
                             <a
-                                href="/resume/GauriResume.pdf"
+                                href="/resume/GauriKResume.pdf"
                                 download
                                 className="inline-flex items-center gap-2 rounded-xl border border-[var(--color-border)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-border-hover)] hover:bg-[var(--color-surface-hover)]"
                             >
@@ -74,56 +80,12 @@ function Resume() {
                         />
 
                         <div className="mt-12 space-y-12">
-                            <Experience
-                                role="Software Development Engineer"
-                                company="Connecticus Technologies Pvt Ltd"
-                                context="Client: Siemens DISW"
-                                location="Pune, India"
-                                period="Mar 2025 — Present"
-                                highlight={{
-                                    title: "AI Orchestrator Integration",
-                                    description:
-                                        "Integrated the frontend with a backend-managed multi-agent orchestrator, enabling real-time visibility into agent execution, workflow progress, and agent-wise responses.",
-                                    technologies: [
-                                        "React.js",
-                                        "REST APIs",
-                                        "Server-Sent Events",
-                                        "Polling",
-                                        "Async JavaScript",
-                                    ],
-                                }}
-                                points={[
-                                    "Developed and maintained production-grade React.js modules for Teamcenter Active Workspace using JavaScript, React Hooks, and reusable UI components.",
-                                    "Integrated frontend APIs for a multi-agent Orchestrator workflow, enabling users to initiate execution and view agent-wise responses.",
-                                    "Implemented Server-Sent Events (SSE) to handle real-time agent execution status, progress updates, intermediate messages, and final responses.",
-                                    "Implemented polling-based asynchronous response handling using setInterval for workflows requiring repeated status checks, with loading and execution states to communicate progress.",
-                                    "Improved frontend performance by reducing unnecessary API calls, preventing redundant React re-renders, implementing debouncing, removing redundant event publishers, and optimizing batch job calls.",
-                                    "Improved Jest and React Testing Library coverage by 27%, resolved production issues through debugging and root-cause analysis, and helped reduce the critical defect backlog to zero.",
-                                ]}
-                            />
-
-                            <Experience
-                                role="Graduate Trainee Engineer"
-                                company="Connecticus Technologies Pvt Ltd"
-                                context="Client: Siemens DISW"
-                                location="Pune, India"
-                                period="Aug 2024 — Feb 2025"
-                                points={[
-                                    "Contributed to Teamcenter Active Workspace by investigating application issues, improving exception handling, and implementing frontend fixes for production issues.",
-                                    "Collaborated with cross-functional teams to understand requirements, troubleshoot application behavior, and deliver reliable software improvements.",
-                                ]}
-                            />
-
-                            <Experience
-                                role="Software Development Engineer Intern"
-                                company="Connecticus Technologies Pvt Ltd"
-                                location="Pune, India"
-                                period="Jan 2024 — Jul 2024"
-                                points={[
-                                    "Developed frontend features using React.js, integrated REST APIs, and contributed to web-based application workflows.",
-                                    "Integrated Jira APIs for automated task tracking workflows using React.js and Postman.",
-                                ]}
-                            />
+                            {experiences.map((experience) => (
+                                <Experience
+                                    key={`${experience.role}-${experience.period}`}
+                                    {...experience}
+                                />
+                            ))}
                         </div>
                     </section>
 
@@ -135,71 +97,9 @@ function Resume() {
                         />
 
                         <div className="mt-10 grid gap-4 md:grid-cols-2">
-                            <SkillGroup
-                                title="Frontend"
-                                skills={[
-                                    "React.js",
-                                    "JavaScript (ES6+)",
-                                    "TypeScript",
-                                    "HTML5",
-                                    "CSS3",
-                                    "Tailwind CSS",
-                                    "Material UI",
-                                    "React Hooks",
-                                    "React Router",
-                                    "Context API",
-                                    "Zustand",
-                                ]}
-                            />
-
-                            <SkillGroup
-                                title="Frontend Concepts"
-                                skills={[
-                                    "Component Architecture",
-                                    "State Management",
-                                    "Responsive Design",
-                                    "Performance Optimization",
-                                    "API Integration",
-                                    "Real-time UI Updates",
-                                    "Asynchronous JavaScript",
-                                    "Code Optimization",
-                                ]}
-                            />
-
-                            <SkillGroup
-                                title="Backend & APIs"
-                                skills={[
-                                    "Node.js",
-                                    "Express.js",
-                                    "MongoDB",
-                                    "REST APIs",
-                                    "Axios",
-                                    "Server-Sent Events (SSE)",
-                                    "Polling",
-                                    "Asynchronous API Handling",
-                                ]}
-                            />
-
-                            <SkillGroup
-                                title="Testing & Quality"
-                                skills={[
-                                    "Jest",
-                                    "React Testing Library",
-                                    "Cucumber.js",
-                                    "Gherkin",
-                                ]}
-                            />
-
-                            <SkillGroup
-                                title="Tools"
-                                skills={[
-                                    "Git",
-                                    "GitHub",
-                                    "Postman",
-                                    "Chrome DevTools",
-                                    "VS Code",
-                                ]}
-                            />
+                            {skillGroups.map((group) => (
+                                <SkillGroup key={group.title} {...group} />
+                            ))}
                         </div>
                     </section>
 
@@ -212,34 +112,12 @@ function Resume() {
                         />
 
                         <div className="relative mt-12">
-                            {/* Timeline line */}
                             <div className="absolute bottom-0 left-[7px] top-2 hidden w-px bg-[var(--color-border)] sm:block" />
 
                             <div className="space-y-10">
-                                <EducationItem
-                                    year="2024"
-                                    degree="B.Tech in Computer Science and Engineering"
-                                    institution="Shri Guru Gobind Singhji Institute of Engineering and Technology"
-                                    location="Nanded, Maharashtra"
-                                    result="CGPA 8.28 / 10"
-                                    featured
-                                />
-
-                                <EducationItem
-                                    year="2020"
-                                    degree="Higher Secondary (12th)"
-                                    institution="Shri Chaitanya Junior College"
-                                    location="Hyderabad, Telangana"
-                                    result="97.60%"
-                                />
-
-                                <EducationItem
-                                    year="2018"
-                                    degree="Secondary (10th)"
-                                    institution="Sri Sri Ravishankar Vidya Mandir"
-                                    location="Dharashiv, Maharashtra"
-                                    result="94.80%"
-                                />
+                                {education.map((item) => (
+                                    <EducationItem key={item.degree} {...item} />
+                                ))}
                             </div>
                         </div>
                     </section>
@@ -253,33 +131,9 @@ function Resume() {
                         />
 
                         <div className="mt-10 grid gap-4 md:grid-cols-2">
-                            <AchievementCard
-                                number="01"
-                                title="DD ROBOCON 2023"
-                                category="Robotics"
-                                description="Vice-Captain of the RNXG robotics team and represented the team at DD ROBOCON 2023, achieving 97/100 and 96/100 in competition rounds."
-                            />
-
-                            <AchievementCard
-                                number="02"
-                                title="Smart India Hackathon"
-                                category="Hackathon"
-                                description="Winner of the Smart India Hackathon Internal Round 2022 while developing a prototype solution for a Ministry problem statement."
-                            />
-
-                            <AchievementCard
-                                number="03"
-                                title="TIAA Inter College Hackathon"
-                                category="Hackathon"
-                                description="Member of the winning team at the TIAA Inter College Hackathon 2023."
-                            />
-
-                            <AchievementCard
-                                number="04"
-                                title="CodeSpire Ideathon"
-                                category="Ideathon"
-                                description="Secured AIR 9 in the CodeSpire Ideathon organized by Acropolis Institute of Technology and Research."
-                            />
+                            {achievements.map((item) => (
+                                <AchievementCard key={item.number} {...item} />
+                            ))}
                         </div>
                     </section>
 
@@ -300,7 +154,7 @@ function Resume() {
                             </p>
 
                             <a
-                                href="/resume/GauriResume.pdf"
+                                href="/resume/GauriKResume.pdf"
                                 target="_blank"
                                 rel="noreferrer"
                                 className="mt-7 inline-flex items-center gap-2 rounded-xl border border-[var(--color-border)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-border-hover)] hover:bg-[var(--color-surface-hover)]"
